@@ -113,9 +113,10 @@ footer{color:var(--dim2);font-size:12.5px;text-align:center;padding:40px 10px 0}
 <button class="top" id="top" title="回到顶部">↑</button>
 
 <script src="data.js"></script>
+<script src="data2.js"></script>
 <script>
 (function(){
-  var DATA = window.AI_DAILY || [];
+  var DATA = (window.AI_DAILY || []).slice().sort(function(a,b){ return a.d < b.d ? 1 : -1; });
   var CAT = {news:{n:"要闻",c:"var(--news)"}, reddit:{n:"Reddit 选题",c:"var(--reddit)"}, hf:{n:"Hugging Face 选题",c:"var(--hf)"}, x:{n:"X 热点",c:"var(--x)"}};
   var WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
   var query = "";
